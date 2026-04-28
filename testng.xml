@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="SauceDemo Test Suite" parallel="false" thread-count="1">
+
+    <!-- Test Suite Configuration -->
+    <listeners>
+        <listener class-name="org.testingcart.TestListener"></listener>
+    </listeners>
+
+    <!-- Positive Test Cases -->
+    <test name="Positive Test Cases" enabled="true">
+        <description>Tests for successful user workflows</description>
+        <classes>
+            <class name="org.testingcart.SauceDemoPositiveTests">
+                <methods>
+                    <include name="testSuccessfulLogin"/>
+                    <include name="testAddBackpackToCart"/>
+                    <include name="testVerifyItemInCart"/>
+                    <include name="testCompleteCheckoutProcess"/>
+                    <include name="testEndToEndPurchaseWorkflow"/>
+                    <include name="testMultipleItemsCheckout"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Negative Test Cases -->
+    <test name="Negative Test Cases" enabled="true">
+        <description>Tests for error handling and validation</description>
+        <classes>
+            <class name="org.testingcart.SauceDemoNegativeTests">
+                <methods>
+                    <include name="testInvalidLoginCredentials"/>
+                    <include name="testInvalidPasswordLogin"/>
+                    <include name="testUnauthorizedCartAccess"/>
+                    <include name="testEmptyCheckoutFormSubmission"/>
+                    <include name="testMissingLastNameCheckout"/>
+                    <include name="testMissingPostalCodeCheckout"/>
+                    <include name="testEmptyUsernameLogin"/>
+                    <include name="testEmptyPasswordLogin"/>
+                    <include name="testUnauthorizedCheckoutAccess"/>
+                    <include name="testSpecialCharactersInName"/>
+                    <include name="testCaseSensitiveLogin"/>
+                    <include name="testNumericNamesCheckout"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Alternative: Run All Tests Together
+    <test name="All Test Cases" enabled="false">
+        <description>All positive and negative test cases combined</description>
+        <classes>
+            <class name="org.testingcart.SauceDemoPositiveTests"/>
+            <class name="org.testingcart.SauceDemoNegativeTests"/>
+        </classes>
+    </test>
+    -->
+
+</suite>
+

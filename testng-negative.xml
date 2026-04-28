@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<!--
+This configuration runs ONLY negative test cases
+Usage: mvn test -Dsuitefile=testng-negative.xml
+Or: mvn clean test -Dsuites=testng-negative.xml
+-->
+
+<suite name="SauceDemo - Negative Tests Only" parallel="false" thread-count="1">
+
+    <listeners>
+        <listener class-name="org.testingcart.TestListener"></listener>
+    </listeners>
+
+    <test name="Negative Test Cases" enabled="true">
+        <description>Tests for error handling and validation</description>
+        <classes>
+            <class name="org.testingcart.SauceDemoNegativeTests">
+                <methods>
+                    <include name="testInvalidLoginCredentials"/>
+                    <include name="testInvalidPasswordLogin"/>
+                    <include name="testUnauthorizedCartAccess"/>
+                    <include name="testEmptyCheckoutFormSubmission"/>
+                    <include name="testMissingLastNameCheckout"/>
+                    <include name="testMissingPostalCodeCheckout"/>
+                    <include name="testEmptyUsernameLogin"/>
+                    <include name="testEmptyPasswordLogin"/>
+                    <include name="testUnauthorizedCheckoutAccess"/>
+                    <include name="testSpecialCharactersInName"/>
+                    <include name="testCaseSensitiveLogin"/>
+                    <include name="testNumericNamesCheckout"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>
+

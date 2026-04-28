@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<!--
+This configuration runs tests in PARALLEL for faster execution
+Usage: mvn test -Dsuitefile=testng-parallel.xml
+Warning: Running tests in parallel may cause race conditions, use with caution
+-->
+
+<suite name="SauceDemo - Parallel Execution" parallel="methods" thread-count="3">
+
+    <listeners>
+        <listener class-name="org.testingcart.TestListener"></listener>
+    </listeners>
+
+    <!-- Positive Tests -->
+    <test name="Positive Tests (Parallel)" enabled="true">
+        <description>Positive tests running in parallel</description>
+        <classes>
+            <class name="org.testingcart.SauceDemoPositiveTests">
+                <methods>
+                    <include name="testSuccessfulLogin"/>
+                    <include name="testAddBackpackToCart"/>
+                    <include name="testVerifyItemInCart"/>
+                    <include name="testCompleteCheckoutProcess"/>
+                    <include name="testEndToEndPurchaseWorkflow"/>
+                    <include name="testMultipleItemsCheckout"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Negative Tests -->
+    <test name="Negative Tests (Parallel)" enabled="true">
+        <description>Negative tests running in parallel</description>
+        <classes>
+            <class name="org.testingcart.SauceDemoNegativeTests">
+                <methods>
+                    <include name="testInvalidLoginCredentials"/>
+                    <include name="testInvalidPasswordLogin"/>
+                    <include name="testUnauthorizedCartAccess"/>
+                    <include name="testEmptyCheckoutFormSubmission"/>
+                    <include name="testMissingLastNameCheckout"/>
+                    <include name="testMissingPostalCodeCheckout"/>
+                    <include name="testEmptyUsernameLogin"/>
+                    <include name="testEmptyPasswordLogin"/>
+                    <include name="testUnauthorizedCheckoutAccess"/>
+                    <include name="testSpecialCharactersInName"/>
+                    <include name="testCaseSensitiveLogin"/>
+                    <include name="testNumericNamesCheckout"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>
+
